@@ -2,7 +2,7 @@
 title: 'Autonomous Navigation with LIMO Robot using ROS1'
 subtitle: 'ROS1 Melodic, Python, Navigation Stack, RTAB-Map'
 date: 2025-05-05 12:00:00 +0000
-description: Autonomous indoor navigation system for the AgileX LIMO robot using ROS1 Melodic, RTAB-Map SLAM, and a custom multi-stage recovery behavior for reliable path planning in tight spaces.
+description: Autonomous indoor navigation system for the AgileX LIMO robot using ROS1 Melodic, RTAB-Map SLAM, and a custom multi-stage recovery routine for 35cm-wide paths.
 featured_image: '/images/Projects/SEP1/Final Navigation.gif'
 ---
 <div class="tag-container">
@@ -16,7 +16,7 @@ featured_image: '/images/Projects/SEP1/Final Navigation.gif'
 ## Project Overview
 As the **team leader**, I owned end-to-end software integration, connecting SLAM, the navigation stack, and recovery logic into a single working system. I directly programmed all navigation behavior in **Python and ROS1**, while teammates handled arena construction and hardware assembly.
 
-🔗 [View Full Code & Report on GitHub →](https://github.com/YongJiee/Systems-Engineering-Project-1-Group-6.git)
+[View Full Code & Report on GitHub →](https://github.com/YongJiee/Systems-Engineering-Project-1-Group-6.git)
 
 <iframe src="https://www.youtube.com/embed/-_vPyRajMhM" width="640" height="360" frameborder="0" allowfullscreen></iframe>
 <p style="font-style: italic; font-size: 0.9em; margin-top: 6px;">System overview & arena walkthrough</p>
@@ -25,7 +25,7 @@ As the **team leader**, I owned end-to-end software integration, connecting SLAM
 
 ## Project Highlights
 
-- Led a **5-member team** as the sole programmer, teammates handled hardware assembly and arena construction
+- Led a **5-member team** as the sole programmer. Teammates built the hardware and the arena
 - Deployed autonomous indoor navigation on **AgileX LIMO Robot** using **ROS1 Navigation Stack**
 - Used **RTAB-Map** for real-time **SLAM**, loop closure corrected drift mid-run
 - **Implemented custom multi-stage recovery behavior** using `/move_base/make_plan` service
@@ -131,9 +131,9 @@ The navigation stack combines the following ROS components. RTAB-Map handles map
 
 ## Technical Challenges & Solutions
 
-The hardest part wasn't getting the robot to navigate. It was getting it to recover when navigation broke. Costmap inflation, dead ends, and dynamic obstacles all caused path planning to fail mid-route.
+The hardest part was recovery when navigation broke. Costmap inflation, dead ends, and dynamic obstacles all caused path planning to fail mid-route.
 
-**Solution:** Rather than failing immediately, the robot works through four escalating recovery stages before giving up:
+**Solution:** The robot works through four recovery stages, in order, before it gives up:
 - **Clears the local costmap** to remove stale obstacle data
 - **Rotates in place** to scan for new paths
 - **Reverses slightly** to escape dead ends
@@ -160,7 +160,7 @@ def navigate_to_goal(self, plot_name, goal):
     return False
 ```
 
-If recovery still fails, the robot doesn't skip the plot and move on. It **returns to home first**, resets from a known-good position, then tries again. This stops one bad navigation from cascading into the rest of the route:
+If recovery still fails, the robot **returns home**, restarts from a known position and tries the plot again. This stops one bad navigation from cascading into the rest of the route:
 
 ```python
 def navigate_to_goal_with_retry(self, plot_name, goal):
@@ -183,12 +183,12 @@ def navigate_to_goal_with_retry(self, plot_name, goal):
     return False
 ```
 
-In testing, this two-level retry loop eliminated the cascading failures we saw in early runs — a single bad goal no longer knocked out the rest of the route.
+In testing, this two-level retry loop stopped the cascading failures we saw in early runs. A single bad goal no longer knocked out the rest of the route.
 
 ---
 
 ## Demonstration
 
-Full autonomous run — the robot navigates all plots in sequence, with the multi-stage recovery behavior visible when it encounters a blocked path.
+Full autonomous run. The robot navigates all plots in sequence, with the multi-stage recovery behavior visible when it encounters a blocked path.
 
 <iframe src="https://www.youtube.com/embed/YuCFiMQ4BtU" width="640" height="360" frameborder="0" allowfullscreen></iframe>

@@ -1,7 +1,7 @@
 ---
 title: About Me
 subtitle: Robotics Engineering Student | Singapore Institute of Technology
-description: Robotics engineering student at SIT specialising in ROS2, computer vision, and industrial automation. WorldSkills Medallion of Excellence in Mechatronics (2020, 2021).
+description: Robotics engineering student at SIT. Medallion of Excellence, WorldSkills Singapore Mechatronics, 2020 and 2021.
 featured_image: '/images/Background.jpg'
 ---
 
@@ -9,9 +9,9 @@ featured_image: '/images/Background.jpg'
   <img src="/images/Me.jpg" class="img-fluid rounded" alt="Tan Yong Jie">
 </figure>
 
-I've been building robots competitively since secondary school. Before I even finished my N-levels, I was already competing in national and international competitions and coming home with first-place finishes. That passion pushed me toward mechatronics at **ITE**, then robotics engineering at **NYP**, and eventually to **WorldSkills** where I took home two **Medallions of Excellence**. Think of it as the Olympics for vocational skills.
+I've built robots for competitions since secondary school. Before I finished my N-levels, I had competed in national and international competitions and placed first. I went on to study mechatronics at **ITE** and robotics engineering at **NYP**. I competed in **WorldSkills Singapore** three times and won two **Medallions of Excellence**, in 2020 and 2021.
 
-Each step took me closer to where I wanted to be. I'm now studying **Robotics Systems Engineering** at the **Singapore Institute of Technology (SIT)**, graduating in **2028**, with a focus on building robots that work reliably in the real world.
+I'm now studying **Robotics Systems Engineering** at the **Singapore Institute of Technology (SIT)** and graduate in **2028**.
 
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
   <a href="https://YongJiee.github.io/images/TanYongJie_Resume.pdf" class="button button--large" download="TanYongJie_Resume.pdf">Resume</a>

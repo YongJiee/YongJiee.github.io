@@ -1,7 +1,7 @@
 ---
 title: 'SignWise: Singapore Road Sign Recognition'
 subtitle: 'YOLOv8, MobileNetV3, PyTorch, Python, Roboflow'
-date: 2026-11-27 12:00:00 +0000
+date: 2026-08-31 12:00:00 +0000
 description: A two-stage system that finds and names 19 types of Singapore road sign in dashcam video. A single-class YOLOv8 finds the signs and MobileNetV3 names them. F1 0.91 on held-out test, 0.73 to 0.78 on drives it never saw.
 featured_image: '/images/Projects/AI_ML/SignWise_compare.gif'
 ---

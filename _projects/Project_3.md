@@ -2,7 +2,7 @@
 title: 'Autonomous Maze Escape Robot'
 subtitle: 'ROS2, Nav2, SLAM, Python, Gazebo'
 date: 2025-09-01 12:00:00 +0000
-description: A ROS2 robot that maps and escapes unknown mazes on its own — SLAM builds the map live, Nav2 handles the path, and a custom algorithm watches for the exit using an 80% LiDAR threshold.
+description: A ROS2 robot that maps and escapes unknown mazes on its own. SLAM builds the map, Nav2 plans the path, and my exit check fires when 80% of the front LiDAR reads open for 5 seconds.
 featured_image: '/images/Projects/Project3/Exploration_Final.gif'
 ---
 
@@ -20,7 +20,7 @@ featured_image: '/images/Projects/Project3/Exploration_Final.gif'
 
 A TurtleBot3 drops into an unknown maze, maps it on the fly, and finds its own way out. No pre-programmed paths, no human input. Tested on mazes up to 5×5m, all in Gazebo simulation.
 
-🔗 [View Full Code & Report on GitHub →](https://github.com/YongJiee/ROS2-Autonomous-exploration.git)
+[View Full Code & Report on GitHub →](https://github.com/YongJiee/ROS2-Autonomous-exploration.git)
 
 ---
 
@@ -30,7 +30,7 @@ A TurtleBot3 drops into an unknown maze, maps it on the fly, and finds its own w
     <source src="/images/Projects/Project3/Maze_02.mp4" type="video/mp4">
 </video>
 
-*5×5m maze run — SLAM map building in real-time, recovery behavior triggered mid-run*
+*5×5m maze run. SLAM builds the map live and recovery triggers mid-run.*
 
 ---
 
@@ -79,7 +79,7 @@ A TurtleBot3 drops into an unknown maze, maps it on the fly, and finds its own w
 
 ### Exit Recognition
 **Challenge:** Telling apart an actual exit from a temporary gap in the wall  
-**Solution:** If the front LiDAR stays above 80% open for 5 seconds straight, it's the exit. The 80% threshold was tuned empirically. Lower values triggered false positives at wide corridor junctions, and higher values missed valid exits near angled walls. Tested in both the 2.5×2.5m and 5×5m mazes — no false positives in either run.
+**Solution:** If the front LiDAR stays above 80% open for 5 seconds straight, it's the exit. The 80% threshold was tuned empirically. Lower values triggered false positives at wide corridor junctions, and higher values missed valid exits near angled walls. Tested in the 2.5×2.5m and 5×5m mazes with no false positives in either run.
 
 ### Navigation Failures
 **Challenge:** Robot getting stuck in corners and dead-ends  
@@ -87,13 +87,13 @@ A TurtleBot3 drops into an unknown maze, maps it on the fly, and finds its own w
 
 ### Real-Time Mapping
 **Challenge:** Keeping the map accurate without slowing everything down  
-**Solution:** Map updates every **0.5s** and kicks in on movements as small as **5cm** — tight enough to stay useful without tanking performance.
+**Solution:** Map updates every **0.5s** and kicks in on movements as small as **5cm**. That keeps the map current without slowing the robot.
 
 ---
 
 ## Code Highlights
 
-#### Exit detection — time-based confirmation
+#### Exit detection with time-based confirmation
 ```python
 front_inf = sum(1 for i in inf_idx if 
                (a := math.degrees(msg.angle_min + i*msg.angle_increment)%360) >= 270 or a <= 90)
@@ -125,8 +125,8 @@ best = max(safe, key=safe.get)
 ## Results & Performance
 
 ### Capabilities Demonstrated
-- **Fully autonomous:** no waypoints, no hardcoded paths, just sensor data
-- **Zero false positives:** exit detected correctly on the first run in both the **2.5×2.5m** and **5×5m** mazes
+- **Fully autonomous:** no waypoints or hardcoded paths
+- **No false exits:** exit detected correctly in both runs, in the **2.5×2.5m** and **5×5m** mazes
 - **Recovery worked:** got unstuck and kept going in both configurations, no navigation failures
 - Navigated successfully in both maze sizes without any manual intervention
 
@@ -152,12 +152,12 @@ I ran it on two different mazes to check that exit detection and recovery both h
     <div style="text-align: center;">
         <img src="/images/Projects/Project3/Maze_final.gif" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <p style="margin-top: 15px; font-weight: bold;">2.5x2.5m Maze</p>
-        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">Smaller maze — first test, exit detection only</p>
+        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">Smaller maze, first test, exit detection only</p>
     </div>
     <div style="text-align: center;">
         <img src="/images/Projects/Project3/Maze01_final.gif" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <p style="margin-top: 15px; font-weight: bold;">Large 5x5m Maze</p>
-        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">Bigger maze — longer run, recovery triggered a few times</p>
+        <p style="margin-top: 5px; color: #666; font-size: 0.9em;">Bigger maze, longer run, recovery triggered a few times</p>
     </div>
 </div>
 

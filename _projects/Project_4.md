@@ -2,7 +2,7 @@
 title: 'Omnidirectional Perception System'
 subtitle: 'ROS2 Humble, Raspberry Pi, OpenCV, Tesseract OCR, Python, SQLite'
 date: 2026-01-05 12:00:00 +0000
-description: A multi-camera warehouse scanning system that generates a Universal Product Passport for every package - even when barcodes fail - by fusing OCR and barcode signals across up to six package faces in under 3 seconds.
+description: A multi-camera warehouse scanner that identifies each package even when its barcode fails. It reads up to six faces, combines OCR text with barcode data and writes a Universal Product Passport in under 3 seconds.
 featured_image: '/images/Projects/Project4/OPS.gif'
 ---
 
@@ -15,9 +15,9 @@ featured_image: '/images/Projects/Project4/OPS.gif'
   <span>SQLite</span>
 </div>
 
-## Warehouse barcode scanning has a single point of failure. We eliminated it.
+## Project Overview
 
-A single damaged barcode in a warehouse stops everything. The item loses its identity, someone has to intervene manually, and traceability breaks. We built a vision system that scans all six faces of a package and combines OCR text with barcode data into a **Universal Product Passport** — so one unreadable label doesn't take down the whole scan.
+A single damaged barcode in a warehouse stops everything. The item loses its identity, someone has to intervene manually, and traceability breaks. We built a vision system that scans all six faces of a package and combines OCR text with barcode data into a **Universal Product Passport**. One unreadable label no longer stops the scan.
 
 **My role:** Technical Lead (Software)
 - System architecture & all **five ROS2 nodes**
@@ -28,9 +28,9 @@ A single damaged barcode in a warehouse stops everything. The item loses its ide
 
 | Resilience | Efficiency | Accuracy |
 |:----------:|:----------:|:--------:|
-| ✅ Works when barcode fails | ✅ ≤ 3s end-to-end | ✅ Up to 98.7% (OCR-only; see Resilience Findings) |
+| Works when barcode fails | ≤ 3s end-to-end | Up to 98.7% (OCR only, see Resilience Findings) |
 
-🔗 [View Full Code on GitHub →](https://github.com/YongJiee/Omnidirectional-Perception-System)
+[View Full Code on GitHub →](https://github.com/YongJiee/Omnidirectional-Perception-System)
 
 <iframe src="https://www.youtube.com/embed/u8oNIFpHx1Q" width="640" height="360" frameborder="0" allowfullscreen></iframe>
 
@@ -90,7 +90,7 @@ A single damaged barcode in a warehouse stops everything. The item loses its ide
 
   <figure style="flex: 1 1 250px; text-align: center; font-style: italic;">
     <img src="/images/Projects/Project4/Hardware_setup.jpg" style="width: 100%;" class="img-fluid rounded">
-    <p>OPS scanning rig — robotic arm + conveyor system</p>
+    <p>OPS scanning rig: robotic arm and conveyor</p>
   </figure>
 </div>
 
@@ -100,7 +100,7 @@ A single damaged barcode in a warehouse stops everything. The item loses its ide
 
 ## System Architecture
 
-The system runs across two machines: a **Raspberry Pi 4** handling all camera capture, and a **WSL Ubuntu** host running the ROS2 processing pipeline, connected over direct ethernet. Built and demoed on WSL Ubuntu — production would swap that for a native Linux host.
+The system runs across two machines: a **Raspberry Pi 4** handling all camera capture, and a **WSL Ubuntu** host running the ROS2 processing pipeline, connected over direct ethernet. We built and demoed it on WSL Ubuntu. A production build would use a native Linux host.
 
 <img src="/images/Projects/Project4/architecture.svg" style="width: 90%; margin-bottom: 10px; border-radius: 8px;">
 
@@ -147,7 +147,7 @@ The system runs across two machines: a **Raspberry Pi 4** handling all camera ca
 
 ## Camera Coverage
 
-Coverage varies by mode — see the architecture diagram above for placement.
+Coverage varies by mode. See the architecture diagram above for placement.
 
 - **Cam0 + Cam2** at 45° → side faces
 - **Cam1** top-down → inbound scans TOP; sorting: arm holds box underneath so Cam1 scans BOTTOM
@@ -157,7 +157,7 @@ Coverage varies by mode — see the architecture diagram above for placement.
 
 ## Problems & How We Solved Them
 
-### Problem 1 — Camera angle distorts text, making OCR unreliable
+### Problem 1: Camera angle distorts text, making OCR unreliable
 
 Side cameras sit at 45° to fit the compact rig. Raw images arrive skewed, causing Tesseract to misread characters or miss words entirely.
 
@@ -182,11 +182,11 @@ def preprocess_image(self, image):
 
 ---
 
-### Problem 2 — Cardboard texture generates false OCR tokens
+### Problem 2: Common label text pollutes the match
 
-Tesseract picks up noise characters from cardboard grain and print artifacts, tokens like `"wt"`, `"fl"`, `"oz"`, that pollute the match and reduce accuracy.
+Every package carries the same filler text, such as "Net Wt", "fl oz" and "Made in". Tesseract reads it on every box, so it adds match score to every product. Cardboard grain also produces short junk tokens.
 
-**Solution:** A curated `OCR_NOISE_WORDS` blocklist of tokens Tesseract consistently misreads from cardboard - things like `wt`, `fl`, `oz`. They get stripped before matching runs. Every noise token was caught across all 25 resilience scenarios.
+**Solution:** Two filters run before matching. The `OCR_NOISE_WORDS` blocklist removes common label words, and a length check drops any token of 2 characters or fewer.
 
 ```python
 OCR_NOISE_WORDS = {'the', 'and', 'of', 'net', 'wt', 'oz', 'ml', 'fl', 'made', 'in'}
@@ -200,11 +200,11 @@ def extract_text(self, image):
 
 ---
 
-### Problem 3 — Some products are ambiguous without a barcode
+### Problem 3: Some products are ambiguous without a barcode
 
-Products like *Cream Lip Gloss* exist under two different brands with near-identical label text. A naive fuzzy match would pick one at random — which is worse than admitting uncertainty.
+Products like *Cream Lip Gloss* exist under two different brands with near-identical label text. A plain fuzzy match would pick one at random.
 
-**Solution:** SmartMatcher scores every candidate and runs `check_tie()` when two products land too close together. Instead of picking one at random, it flags the scan for manual review. A match only goes through above a configured confidence threshold — if it falls short, the system flags it explicitly rather than guessing.
+**Solution:** SmartMatcher scores every candidate and runs `check_tie()` when two products land too close together. Instead of picking one at random, it flags the scan for manual review. A match only goes through above a set confidence threshold. Below it, the scan is flagged.
 
 ```python
 def _calculate_accuracy(self, brand_score, product_score, keyword_score,
@@ -236,11 +236,11 @@ def _calculate_accuracy(self, brand_score, product_score, keyword_score,
 
 ---
 
-### Problem 4 — Every scan needs a traceable, queryable record
+### Problem 4: Every scan needs a traceable, queryable record
 
 Identification results need to be stored in a way that's auditable, including failed or flagged scans, not just successful ones. Judges also needed to verify results live, without running SQL queries.
 
-**Solution:** Every scan writes to SQLite — successful matches, failed ones, flagged ties, all of it. `scan_mode` lives directly in the scans table so you don't need a JOIN to see what happened. Uncertain quantities get written as `quantity_source='flagged'` rather than quietly dropped.
+**Solution:** Every scan writes to SQLite, including failed matches and flagged ties. `scan_mode` lives directly in the scans table so you don't need a JOIN to see what happened. Uncertain quantities get written as `quantity_source='flagged'`.
 
 ```python
 def save_scan(self, scan_data):
@@ -265,35 +265,35 @@ def save_scan(self, scan_data):
     conn.close()
 ```
 
-![Universal Product Passport — SQLite record as seen in DB Browser](/images/Projects/Project4/UPP_screenshot.png)
+![Universal Product Passport: SQLite record as seen in DB Browser](/images/Projects/Project4/UPP_screenshot.png)
 *Universal Product Passport entry written to SQLite after a completed scan*
 
 ---
-### Problem 5 — Choosing the right matching approach
+### Problem 5: Choosing the right matching approach
 
-**Challenge:** We could have used an ML classifier for matching, but a warehouse inventory changes constantly — new products, rebrands, seasonal SKUs. A trained model would need retraining every time.
+**Challenge:** We could have used an ML classifier for matching, but a warehouse inventory changes constantly with new products, rebrands and seasonal SKUs. A trained model would need retraining every time.
 
-**Solution:** Fuzzy matching with a noise filter handles new products immediately without retraining: no labeling effort, no retraining cycle, and new SKUs are supported the moment they're added to the database. The right tool for the job.
+**Solution:** Fuzzy matching with a noise filter handles new products with no labelling or retraining. A new SKU works as soon as it is in the database.
 
 ---
 
 ## Results & Performance
 
-### 43 / 43 Test Scenarios — PASS
+### 43 of 43 Test Scenarios Pass
 
 | Test Group | Scenarios | Outcome |
 |------------|-----------|---------|
-| Inbound scanning | 10 | ✅ All ≤ 3.0s |
-| Sorting mode | 8 | ✅ All ≤ 2.7s |
-| Resilience (OCR/barcode degradation) | 25 | ✅ All PASS |
+| Inbound scanning | 10 | All ≤ 3.0s |
+| Sorting mode | 8 | All ≤ 2.7s |
+| Resilience (OCR/barcode degradation) | 25 | All PASS |
 
 ### Resilience Findings
 
-- **Brand integrity is critical:** brand text corruption drops score to **~93%** (FAIL)
+- **Brand text matters most:** brand text corruption drops score to **~93%** (FAIL)
 - **Product corruption is tolerated:** if brand is intact, score stays **~95–96%** (PASS)
 - **OCR-safe products** (no barcode needed): Cream Lip Stain (98.5%), Lip Butter Balm (98.7%) - scores from single-product resilience scenarios, not population averages
 - **Barcode-required**: Cream Lip Gloss, ambiguous across two brands, correctly fails without barcode
-- **Real-world camera noise:** 100% ignored via `OCR_NOISE_WORDS` filter
+- **Label filler and junk tokens:** stripped before matching by the `OCR_NOISE_WORDS` blocklist and the length filter
 
 ### System Specifications
 
