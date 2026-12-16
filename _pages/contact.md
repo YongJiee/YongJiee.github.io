@@ -1,7 +1,7 @@
 ---
 title: Contact
 subtitle: Let's build something together
-description: Get in touch with Tan Yong Jie — robotics engineering student at SIT, available for 12-month internship from January 2027.
+description: Get in touch with Tan Yong Jie — robotics engineering student at SIT.
 featured_image: '/images/Background.jpg'
 permalink: /contact/
 ---
@@ -9,7 +9,7 @@ permalink: /contact/
 <div class="contact-page">
 
   <div class="contact-page__intro">
-    <p>I'm available for a <strong>12-month internship starting January 2027</strong> in robotics software development or systems integration. Have a project in mind? Let's talk.</p>
+    <p>Have a project in mind or want to talk robotics? Let's talk.</p>
     <div class="contact-page__links">
       <a href="mailto:Tan_Yong_jie@outlook.com" class="contact-page__link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>

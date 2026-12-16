@@ -44,4 +44,3 @@ Each step took me closer to where I wanted to be. I'm now studying **Robotics Sy
 
 </div>
 
-> I'm looking for a **12-month internship** from **January 2027**, in **robotics software development** or **systems integration**.
