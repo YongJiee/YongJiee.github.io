@@ -127,8 +127,8 @@ best = max(safe, key=safe.get)
 ### Capabilities Demonstrated
 - **Fully autonomous:** no waypoints or hardcoded paths
 - **No false exits:** exit detected correctly in both runs, in the **2.5×2.5m** and **5×5m** mazes
-- **Recovery worked:** got unstuck and kept going in both configurations, no navigation failures
-- Navigated successfully in both maze sizes without any manual intervention
+- **Escaped in 9 of 10 test runs** with no manual intervention
+- **Recovery worked:** got unstuck and kept going in both maze sizes
 
 ### Technical Specifications
 

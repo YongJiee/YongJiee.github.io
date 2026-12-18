@@ -25,7 +25,7 @@ As the **team leader**, I owned end-to-end software integration, connecting SLAM
 
 ## Project Highlights
 
-- Led a **5-member team** as the sole programmer. Teammates built the hardware and the arena
+- Led a **6-member team** as the sole programmer. Teammates built the hardware and the arena
 - Deployed autonomous indoor navigation on **AgileX LIMO Robot** using **ROS1 Navigation Stack**
 - Used **RTAB-Map** for real-time **SLAM**, loop closure corrected drift mid-run
 - **Implemented custom multi-stage recovery behavior** using `/move_base/make_plan` service

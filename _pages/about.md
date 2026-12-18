@@ -44,3 +44,7 @@ I'm now studying **Robotics Systems Engineering** at the **Singapore Institute o
 
 </div>
 
+## Certifications
+
+- [ROS-Industrial ROS2 Assessment, ROS2 Basics](https://www.credential.net/29780996-bef1-4f5c-87b5-24fd37dcdfd4), ROS-Industrial Consortium Asia Pacific, December 2026
+- [Certified SOLIDWORKS Design Associate (CSWA)](https://www.credly.com/badges/aa3a5719-f102-462a-b689-2fa6989475c2), Dassault Systèmes
